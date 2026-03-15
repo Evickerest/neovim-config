@@ -4,7 +4,9 @@ vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
+vim.opt.winborder = "rounded"
 vim.g.mapleader = " "
+
 
 vim.keymap.set("n", "<leader>p", vim.cmd.Ex)
 vim.keymap.set("n", "<leader>s", vim.cmd.split)
@@ -17,7 +19,8 @@ vim.keymap.set("n", "<C-k>", "<C-w>k")
 vim.keymap.set("n", "<C-j>", "<C-w>j")
 vim.keymap.set("n", "<C-h>", "<C-w>h")
 vim.keymap.set("n", "<C-l>", "<C-w>l")
-vim.keymap.set("n", "<leader>l", "<cmd>lua vim.diagnostic.setloclist()<CR>", {noremap=true, silent=true})
+vim.keymap.set("n", "<leader>l", "<cmd>lua vim.diagnostic.setloclist()<CR>", { noremap = true, silent = true })
+vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float)
 
 -- For my fat fingers
 vim.cmd.cabb "W w"
@@ -30,8 +33,9 @@ vim.cmd.cabb "Wq wq"
 vim.pack.add({
 	"https://github.com/catppuccin/nvim",
 	"https://github.com/nvim-lualine/lualine.nvim",
+	"https://github.com/neovim/nvim-lspconfig",
 	"https://github.com/nvim-treesitter/nvim-treesitter",
-	"https://github.com/seblyng/roslyn.nvim",
+	"https://github.com/stevearc/conform.nvim",
 	{
 		src = "https://github.com/saghen/blink.cmp",
 		name = "blink.cmp",
@@ -40,18 +44,21 @@ vim.pack.add({
 })
 
 require("themes.main")
-require("blink.cmp").setup({
-	keymap = {
-		preset = "default",
-		["<C-k>"] = { "select_prev", "fallback" },
-		["<C-j>"] = { "select_next", "fallback" },
-		["<Tab>"] = { "select_and_accept", "fallback" },
-		["<C-e>"] = { "show", "fallback" },
-	}
-})
+require("plugins.conform")
+require("plugins.blink")
 
 vim.lsp.enable({
 	"lua_ls",
 	"angularls",
-	"ts_ls"
+	"ts_ls",
+	"cssls",
+	"clangd",
+	"csharp_ls",
+	"rust_analyzer",
+	"ols"
+})
+
+vim.diagnostic.config({
+	virtual_lines = false,
+	underline = true
 })
