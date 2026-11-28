@@ -7,7 +7,7 @@ vim.opt.smartcase = true
 vim.opt.winborder = "rounded"
 vim.g.mapleader = " "
 
-vim.keymap.set("n", "<leader>p", vim.cmd.Ex)
+vim.keymap.set("n", "<leader>p", vim.cmd.Neotree)
 vim.keymap.set("n", "<leader>s", vim.cmd.split)
 vim.keymap.set("n", "<leader>v", vim.cmd.vsplit)
 vim.keymap.set("n", "<C-Up>", "<cmd>horizontal resize +1,<cr>")
@@ -40,12 +40,25 @@ vim.pack.add({
 		src = "https://github.com/saghen/blink.cmp",
 		name = "blink.cmp",
 		version = "v1.8.0"
-	}
+	},
+	{
+		src = 'https://github.com/nvim-neo-tree/neo-tree.nvim',
+		version = vim.version.range('3')
+	},
+	"https://github.com/nvim-lua/plenary.nvim",
+	"https://github.com/MunifTanjim/nui.nvim",
+	"https://github.com/nvim-tree/nvim-web-devicons",
+	"https://github.com/mfussenegger/nvim-dap",
+	"https://github.com/alessandropietrobelli/dotnet-tree.nvim",
+	"https://github.com/nvim-neotest/nvim-nio",
+	"https://github.com/rcarriga/nvim-dap-ui"
 })
 
 require("themes.main")
 require("plugins.conform")
 require("plugins.blink")
+require("plugins.neo-tree")
+require("plugins.nvim-dap")
 
 vim.lsp.enable({
 	"lua_ls",

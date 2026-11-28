@@ -65,6 +65,14 @@ require('lualine').setup({
 	}
 })
 
+-- Prevent non-active windows from being non-transparent
+vim.api.nvim_create_autocmd("ColorScheme", {
+	callback = function()
+		-- Clear background on non-current windows (or set a specific color)
+		vim.api.nvim_set_hl(0, "NormalNC", { bg = "NONE", ctermbg = "NONE" })
+	end,
+})
+
 -- LDKJfsdlfjsdlfk
 vim.cmd.colorscheme "catppuccin-mocha"
 vim.api.nvim_set_hl(0, "Normal", { bg = "None" })
