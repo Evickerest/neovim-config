@@ -47,14 +47,6 @@ require("themes.main")
 require("plugins.conform")
 require("plugins.blink")
 
-vim.lsp.config('roslyn_ls', {
-	cmd = {
-		vim.fn.expand('~/.dotnet/tools/roslyn-language-server'),
-		'--stdio',
-		'--autoLoadProjects',
-	},
-})
-
 vim.lsp.enable({
 	"lua_ls",
 	"angularls",
