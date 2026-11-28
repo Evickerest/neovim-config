@@ -7,7 +7,6 @@ vim.opt.smartcase = true
 vim.opt.winborder = "rounded"
 vim.g.mapleader = " "
 
-
 vim.keymap.set("n", "<leader>p", vim.cmd.Ex)
 vim.keymap.set("n", "<leader>s", vim.cmd.split)
 vim.keymap.set("n", "<leader>v", vim.cmd.vsplit)
@@ -21,6 +20,7 @@ vim.keymap.set("n", "<C-h>", "<C-w>h")
 vim.keymap.set("n", "<C-l>", "<C-w>l")
 vim.keymap.set("n", "<leader>l", "<cmd>lua vim.diagnostic.setloclist()<CR>", { noremap = true, silent = true })
 vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float)
+vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]])
 
 -- For my fat fingers
 vim.cmd.cabb "W w"
@@ -47,15 +47,24 @@ require("themes.main")
 require("plugins.conform")
 require("plugins.blink")
 
+vim.lsp.config('roslyn_ls', {
+	cmd = {
+		vim.fn.expand('~/.dotnet/tools/roslyn-language-server'),
+		'--stdio',
+		'--autoLoadProjects',
+	},
+})
+
 vim.lsp.enable({
 	"lua_ls",
 	"angularls",
 	"ts_ls",
 	"cssls",
 	"clangd",
-	"csharp_ls",
 	"rust_analyzer",
-	"ols"
+	"ols",
+	"tinymist",
+	"roslyn_ls"
 })
 
 vim.diagnostic.config({
