@@ -5,8 +5,13 @@ vim.opt.shiftwidth = 4
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
 vim.opt.winborder = "rounded"
+vim.opt.laststatus = 3
 vim.g.mapleader = " "
 
+vim.keymap.set("i", "<C-c>", "<Esc>")
+vim.keymap.set("n", "<c-_>", "gcc", { remap = true })
+vim.keymap.set("v", "<c-_>", "gc", { remap = true })
+vim.keymap.set("n", "<leader>h", vim.cmd.noh)
 vim.keymap.set("n", "<leader>p", vim.cmd.Neotree)
 vim.keymap.set("n", "<leader>s", vim.cmd.split)
 vim.keymap.set("n", "<leader>v", vim.cmd.vsplit)
